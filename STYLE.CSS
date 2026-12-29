@@ -1,0 +1,1065 @@
+/* ==========================================================================
+   SOME LETTERS ♡ —  BIRTHDAY, KHYATI (10 JANUARY)
+   COMPLETE UPDATED STYLE.CSS — PART 1 OF 3
+   (Variables, Room Stage, Glowing Cupboard, Audio HUD & Calibrated Tabletop)
+   ========================================================================== */
+
+:root {
+  /* Warm Vintage & Candlelight Palette */
+  --ivory: #fdfaf3;
+  --cream: #f6eedc;
+  --cream-shadow: #e6d7bc;
+  --cream-fold: #dfd0b4;
+  --antique-gold: #d4a359;
+  --gold-glow: rgba(255, 214, 130, 0.85);
+  --rose-accent: #e89cae;
+  --rose-glow: rgba(232, 156, 174, 0.55);
+  --deep-brown: #3b281c;
+  --ink-brown: #2c1d13;
+  --wax-crimson: #942934;
+  --wax-crimson-dark: #63161e;
+  --champagne: #f3e5c8;
+
+  /* Typography */
+  --font-script: 'Alex Brush', cursive;
+  --font-hand: 'Caveat', cursive;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Lora', Georgia, serif;
+
+  /* Ultra-Smooth Physical Easing Curves */
+  --ease-physical: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-flap: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-seal: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* --------------------------------------------------------------------------
+   RESET & BASE VIEWPORT
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #16100c;
+  color: var(--deep-brown);
+  font-family: var(--font-body);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --------------------------------------------------------------------------
+   LUMINOUS MAGIC CURSOR & TOUCH TRAIL CANVAS
+   -------------------------------------------------------------------------- */
+#magic-cursor-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* --------------------------------------------------------------------------
+   TOP-RIGHT PIANO AUDIO CONTROLLER
+   -------------------------------------------------------------------------- */
+.audio-hud {
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  z-index: 800;
+}
+
+.music-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 226, 173, 0.45);
+  background: rgba(34, 22, 15, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--champagne);
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 240, 210, 0.2);
+  transition: transform 0.25s var(--ease-physical), background 0.25s ease, border-color 0.25s ease;
+}
+
+.music-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(48, 31, 21, 0.88);
+  border-color: rgba(255, 214, 130, 0.85);
+}
+
+.music-btn:active {
+  transform: scale(0.96);
+}
+
+.music-icon {
+  display: inline-block;
+  font-size: 1.05rem;
+  color: var(--antique-gold);
+}
+
+.music-btn.is-playing .music-icon {
+  animation: notePulse 2.2s ease-in-out infinite;
+}
+
+@keyframes notePulse {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
+  50% { transform: scale(1.22) rotate(8deg); opacity: 1; }
+}
+/* --------------------------------------------------------------------------
+   TOP-LEFT CORNER NAVIGATION BUTTON ("Move to login page")
+   -------------------------------------------------------------------------- */
+.corner-nav-hud {
+  position: fixed;
+  top: 18px;
+  left: 20px;
+  z-index: 800;
+}
+
+.login-corner-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 226, 173, 0.45);
+  background: rgba(34, 22, 15, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--champagne);
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 240, 210, 0.2);
+  transition: transform 0.25s var(--ease-physical), background 0.25s ease, border-color 0.25s ease;
+}
+
+.login-corner-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(48, 31, 21, 0.88);
+  border-color: rgba(255, 214, 130, 0.85);
+}
+
+.login-corner-btn:active {
+  transform: scale(0.96);
+}
+
+/* --------------------------------------------------------------------------
+   FULL-SCREEN ROOM PHOTOGRAPH STAGE
+   -------------------------------------------------------------------------- */
+.room-stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #140e0a;
+}
+
+.room-scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Exact Supplied Room Photograph — Sharp, Unblurred, Distortion-Free Fill */
+.room-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Subtle Warm Room Depth Vignette (Preserves Photo Clarity) */
+.room-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 42% 62%, rgba(255, 224, 170, 0.05) 0%, rgba(18, 11, 7, 0.32) 100%),
+    linear-gradient(to bottom, rgba(16, 10, 6, 0.22) 0%, transparent 25%, transparent 78%, rgba(14, 9, 5, 0.34) 100%);
+}
+
+/* --------------------------------------------------------------------------
+   ILLUMINATED HANDWRITTEN BIRTHDAY MESSAGE ON CUPBOARD AREA
+   -------------------------------------------------------------------------- */
+.cupboard-inscription {
+  position: absolute;
+  top: 7.5%;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  z-index: 5;
+  text-align: center;
+  pointer-events: none;
+  width: min(92vw, 680px);
+  padding: 10px 18px;
+}
+
+.inscription-lead {
+  font-family: var(--font-hand);
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  font-weight: 600;
+  color: #fff3d6;
+  letter-spacing: 0.03em;
+  text-shadow:
+    0 2px 6px rgba(24, 12, 5, 0.92),
+    0 0 14px rgba(255, 206, 115, 0.75),
+    0 0 28px rgba(232, 156, 174, 0.45);
+  margin-bottom: 2px;
+}
+
+.inscription-title {
+  font-family: var(--font-script);
+  font-size: clamp(2.4rem, 5.4vw, 4.1rem);
+  font-weight: 400;
+  line-height: 1.08;
+  color: #fff8e7;
+  text-shadow:
+    0 2px 8px rgba(20, 10, 4, 0.95),
+    0 0 18px var(--gold-glow),
+    0 0 36px rgba(255, 195, 105, 0.65),
+    0 0 52px var(--rose-glow);
+  animation: cupboardGlowPulse 4.5s ease-in-out infinite alternate;
+}
+
+.inscription-title .heart-glyph {
+  color: #ffb8c9;
+  font-family: var(--font-serif);
+  font-size: 0.82em;
+  text-shadow:
+    0 2px 8px rgba(30, 8, 14, 0.9),
+    0 0 18px rgba(255, 150, 180, 0.95);
+}
+
+.inscription-date {
+  font-family: var(--font-serif);
+  font-size: clamp(0.95rem, 1.7vw, 1.25rem);
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #fae3b8;
+  margin-top: 4px;
+  text-shadow:
+    0 2px 6px rgba(20, 10, 4, 0.95),
+    0 0 14px rgba(255, 210, 125, 0.8);
+}
+
+.inscription-sparkles {
+  margin-top: 4px;
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  font-size: 0.85rem;
+  color: #ffe3a3;
+  text-shadow: 0 0 10px rgba(255, 215, 130, 0.95);
+  animation: twinkleSparkles 3.2s ease-in-out infinite alternate;
+}
+
+@keyframes cupboardGlowPulse {
+  0% {
+    filter: brightness(0.97);
+    transform: scale(1);
+  }
+  100% {
+    filter: brightness(1.06);
+    transform: scale(1.012);
+  }
+}
+
+@keyframes twinkleSparkles {
+  0% { opacity: 0.55; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1.08); }
+}
+
+/* Subtle Instruction Pill Above Table */
+.table-hint {
+  position: absolute;
+  bottom: 3.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(28, 18, 11, 0.68);
+  border: 1px solid rgba(255, 224, 168, 0.28);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: rgba(253, 245, 228, 0.92);
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  letter-spacing: 0.03em;
+  pointer-events: none;
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.table-hint.is-hidden {
+  opacity: 0;
+  transform: translateX(-50%) translateY(8px);
+}
+
+/* --------------------------------------------------------------------------
+   PERSPECTIVE TABLETOP PLANE — MAPPED EXACTLY TO THE VISIBLE TABLE AREA
+   Sits at z-index: 10 (ABOVE .focus-backdrop at z-index: 8 so lifted envelope
+   stays 100% sharp and never gets blurred)
+   -------------------------------------------------------------------------- */
+.tabletop-plane {
+  position: absolute;
+  left: 19%;
+  top: 50%;
+  width: 41%;
+  height: 31%;
+  z-index: 10;
+  perspective: 820px;
+  transform-style: preserve-3d;
+}
+
+/* Focus Backdrop Dimmer (z-index: 8 blurs room behind the lifted envelope) */
+.focus-backdrop {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(22, 13, 8, 0.42) 0%, rgba(10, 6, 3, 0.72) 100%);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 8;
+  transition: opacity 0.65s var(--ease-physical);
+}
+
+.focus-backdrop.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+/* ==========================================================================
+   COMPLETE UPDATED STYLE.CSS — PART 2 OF 3
+   (Physical 3D Envelopes, Calibrated Tabletop Positions & Smooth FLIP Lift)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   PHYSICAL ENVELOPE BASE & PERSPECTIVE RESTING POSITIONS ON TABLE
+   -------------------------------------------------------------------------- */
+.envelope-wrapper {
+  position: absolute;
+  width: clamp(92px, 10.2vw, 138px);
+  aspect-ratio: 1.52 / 1;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.85s var(--ease-physical),
+    filter 0.65s var(--ease-physical),
+    opacity 0.5s ease;
+  will-change: transform, filter;
+  outline: none;
+  /* Warm ambient room lighting tint so envelopes blend into the photograph */
+  filter: brightness(0.9) sepia(0.12) contrast(1.02);
+}
+
+/* Individual Casually Scattered Positions Strictly Inside the Visible Table */
+.env-pos-1 {
+  left: 4%;
+  top: 34%;
+  z-index: 13;
+  transform: rotateX(60deg) rotateY(-8deg) rotateZ(-16deg) scale(1.02);
+}
+
+.env-pos-2 {
+  left: 26%;
+  top: 10%;
+  z-index: 11;
+  transform: rotateX(63deg) rotateY(-5deg) rotateZ(9deg) scale(0.88);
+}
+
+.env-pos-3 {
+  left: 44%;
+  top: 42%;
+  z-index: 14;
+  transform: rotateX(58deg) rotateY(-10deg) rotateZ(-7deg) scale(1.05);
+}
+
+.env-pos-4 {
+  left: 61%;
+  top: 16%;
+  z-index: 12;
+  transform: rotateX(62deg) rotateY(-9deg) rotateZ(18deg) scale(0.91);
+}
+
+/* Gentle Hover Lift While Resting on Table (Stage 1) */
+.envelope-wrapper:not(.is-lifted):not(.is-dimmed):hover,
+.envelope-wrapper:not(.is-lifted):not(.is-dimmed):focus-visible {
+  z-index: 25;
+  filter: brightness(0.98) sepia(0.06);
+}
+
+.env-pos-1:not(.is-lifted):not(.is-dimmed):hover {
+  transform: rotateX(52deg) rotateY(-6deg) rotateZ(-14deg) translateY(-8px) translateZ(14px) scale(1.06);
+}
+
+.env-pos-2:not(.is-lifted):not(.is-dimmed):hover {
+  transform: rotateX(55deg) rotateY(-4deg) rotateZ(7deg) translateY(-8px) translateZ(14px) scale(0.92);
+}
+
+.env-pos-3:not(.is-lifted):not(.is-dimmed):hover {
+  transform: rotateX(50deg) rotateY(-8deg) rotateZ(-5deg) translateY(-8px) translateZ(14px) scale(1.09);
+}
+
+.env-pos-4:not(.is-lifted):not(.is-dimmed):hover {
+  transform: rotateX(54deg) rotateY(-7deg) rotateZ(15deg) translateY(-8px) translateZ(14px) scale(0.95);
+}
+
+/* Dimmed Envelopes Remain Stationary on the Table Behind the Active One */
+.envelope-wrapper.is-dimmed {
+  pointer-events: none;
+  filter: brightness(0.55) sepia(0.18) blur(1.5px);
+}
+
+/* Soft Realistic Contact Shadow Resting Directly on the Bedsheet */
+.envelope-contact-shadow {
+  position: absolute;
+  inset: 3px -3px -7px 5px;
+  border-radius: 4px;
+  background: radial-gradient(ellipse at center, rgba(12, 7, 3, 0.85) 0%, rgba(12, 7, 3, 0.42) 65%, transparent 100%);
+  filter: blur(5px);
+  transform: translateZ(-4px);
+  transition: transform 0.85s var(--ease-physical), filter 0.85s var(--ease-physical), opacity 0.85s ease;
+  pointer-events: none;
+}
+
+.envelope-wrapper:hover .envelope-contact-shadow {
+  transform: translateZ(-14px) translateY(8px) scale(1.06);
+  filter: blur(10px);
+}
+
+/* --------------------------------------------------------------------------
+   PAPER ENVELOPE ANATOMY (TEXTURE, FOLDS, FLAP, WAX SEAL)
+   -------------------------------------------------------------------------- */
+.envelope-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(145deg, var(--ivory) 0%, var(--cream) 58%, var(--cream-shadow) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -2px 5px rgba(130, 96, 58, 0.25),
+    0 2px 0 #d5c2a1,
+    0 3px 0 #bfa984;
+  transform-style: preserve-3d;
+  overflow: visible;
+}
+
+/* Subtle Paper Fiber Grain */
+.paper-texture {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  opacity: 0.35;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(120, 90, 55, 0.16) 1px, transparent 0),
+    radial-gradient(rgba(160, 125, 80, 0.12) 1px, transparent 0);
+  background-size: 14px 14px;
+  background-position: 0 0, 7px 7px;
+}
+
+/* Warm Room Light Sheen Across Paper */
+.paper-highlight {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  pointer-events: none;
+  background: linear-gradient(125deg, rgba(255, 250, 238, 0.55) 0%, transparent 48%, rgba(92, 62, 34, 0.14) 100%);
+}
+
+/* Inner Cavity & Gold-Tinted Lining (Revealed in Stage 3) */
+.envelope-inner-cavity {
+  position: absolute;
+  inset: 2px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #b89e78 0%, #d8c3a0 100%);
+  overflow: hidden;
+  z-index: 1;
+}
+
+.inner-lining {
+  position: absolute;
+  inset: 4px;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      rgba(212, 163, 89, 0.18),
+      rgba(212, 163, 89, 0.18) 6px,
+      rgba(253, 250, 243, 0.25) 6px,
+      rgba(253, 250, 243, 0.25) 12px
+    );
+}
+
+/* Sliding Letter Sheet Inside Envelope */
+.envelope-letter-insert {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 10%;
+  height: 82%;
+  background: var(--ivory);
+  border: 1px solid rgba(190, 160, 118, 0.55);
+  border-radius: 3px;
+  box-shadow: 0 -2px 10px rgba(45, 28, 14, 0.18);
+  padding: 12px 14px;
+  z-index: 2;
+  transform: translateY(0);
+  transition: transform 0.95s var(--ease-physical);
+  pointer-events: none;
+}
+
+.insert-peek-text {
+  font-family: var(--font-hand);
+  font-size: 0.95rem;
+  color: var(--deep-brown);
+  opacity: 0.8;
+}
+
+/* Folded Side & Bottom Paper Triangles */
+.envelope-fold-left,
+.envelope-fold-right,
+.envelope-fold-bottom {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.envelope-fold-left {
+  background: linear-gradient(90deg, #efe2c8 0%, #e4d3b3 100%);
+  clip-path: polygon(0 0, 52% 52%, 0 100%);
+  filter: drop-shadow(1px 0 2px rgba(70, 46, 24, 0.14));
+}
+
+.envelope-fold-right {
+  background: linear-gradient(-90deg, #ede0c4 0%, #e1cfa9 100%);
+  clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+  filter: drop-shadow(-1px 0 2px rgba(70, 46, 24, 0.14));
+}
+
+.envelope-fold-bottom {
+  background: linear-gradient(0deg, #f7eedb 0%, #ead9ba 100%);
+  clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+  filter: drop-shadow(0 -2px 3px rgba(65, 42, 20, 0.18));
+}
+
+/* Handwritten Label Integrated Onto Front of Envelope */
+.envelope-front-label {
+  position: absolute;
+  bottom: 10%;
+  left: 6%;
+  right: 6%;
+  z-index: 4;
+  text-align: center;
+  pointer-events: none;
+}
+
+.env-number {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #8c663b;
+  opacity: 0.85;
+}
+
+.env-title {
+  font-family: var(--font-hand);
+  font-size: clamp(0.76rem, 1.02vw, 0.98rem);
+  font-weight: 700;
+  line-height: 1.08;
+  color: var(--ink-brown);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* Top Hinged Envelope Flap */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 58%;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transition: transform 0.78s var(--ease-flap);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.flap-paper {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #fbf4e6 0%, #e9d7b6 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  filter: drop-shadow(0 3px 4px rgba(55, 34, 16, 0.28));
+}
+
+/* Embossed Crimson-Gold Wax Seal */
+.wax-seal {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  transform: translate(-50%, -50%) translateZ(3px);
+  width: clamp(22px, 2.3vw, 30px);
+  height: clamp(22px, 2.3vw, 30px);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #b83b48 0%, var(--wax-crimson) 55%, var(--wax-crimson-dark) 100%);
+  box-shadow:
+    0 3px 6px rgba(38, 12, 14, 0.48),
+    inset 0 1px 2px rgba(255, 195, 200, 0.45),
+    inset 0 -2px 3px rgba(45, 8, 12, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 6;
+  pointer-events: none;
+  transition: transform 0.55s var(--ease-seal), opacity 0.45s ease;
+}
+
+.wax-rim {
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 210, 175, 0.45);
+}
+
+.wax-monogram {
+  font-family: var(--font-serif);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #fce2c4;
+  text-shadow: 0 1px 1px rgba(45, 8, 12, 0.7);
+}
+
+/* --------------------------------------------------------------------------
+   STAGE 2: LIFTED ENVELOPE STATE (GLIDES TO SCREEN CENTER VIA GPU FLIP)
+   -------------------------------------------------------------------------- */
+.envelope-wrapper.is-lifted {
+  z-index: 120 !important;
+  cursor: default;
+  filter: brightness(1.03) sepia(0) drop-shadow(0 28px 38px rgba(0, 0, 0, 0.58)) !important;
+}
+
+.envelope-wrapper.is-lifted .envelope-contact-shadow {
+  transform: translateY(28px) scale(1.15);
+  filter: blur(18px);
+  opacity: 0.55;
+}
+
+/* --------------------------------------------------------------------------
+   STAGE 3: OPENING ENVELOPE SEQUENCE (SEAL BREAKS, FLAP OPENS, PAPER SLIDES)
+   -------------------------------------------------------------------------- */
+.envelope-wrapper.is-opening .wax-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.45) rotate(12deg);
+}
+
+.envelope-wrapper.is-opening .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 1;
+}
+
+.envelope-wrapper.is-slide-out .envelope-letter-insert {
+  transform: translateY(-76%) scale(1.02);
+  z-index: 4;
+}
+/* ==========================================================================
+   COMPLETE UPDATED STYLE.CSS — PART 3 OF 3
+   (Action Controls, Unfolded Stationery Reader, Polaroids & Mobile Responsive)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   STAGE 2 FLOATING ACTION BUTTONS ("Open letter ✉" & "Put it back")
+   -------------------------------------------------------------------------- */
+.envelope-actions {
+  position: fixed;
+  left: 50%;
+  bottom: 11%;
+  transform: translateX(-50%) translateY(18px);
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease-physical), transform 0.45s var(--ease-physical);
+}
+
+.envelope-actions.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.btn-primary-open,
+.btn-secondary-back,
+.btn-put-back-letter {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-physical), box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.btn-primary-open {
+  padding: 13px 26px;
+  font-size: 1.08rem;
+  color: #241409;
+  background: linear-gradient(135deg, #ffe7b3 0%, #e4b468 100%);
+  border: 1px solid #fff4d6;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 20px rgba(255, 214, 130, 0.45);
+}
+
+.btn-primary-open:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.5), 0 0 26px rgba(255, 214, 130, 0.7);
+}
+
+.btn-secondary-back {
+  padding: 12px 20px;
+  font-size: 0.98rem;
+  color: var(--champagne);
+  background: rgba(34, 21, 14, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 224, 168, 0.4);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.btn-secondary-back:hover {
+  background: rgba(52, 33, 22, 0.94);
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   STAGE 4: FULL-SCREEN LETTER READING VIEW (UNFOLDED STATIONERY)
+   -------------------------------------------------------------------------- */
+.letter-reader-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(14, 9, 6, 0.76);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 14px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.65s var(--ease-physical);
+}
+
+.letter-reader-overlay.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.stationery-scroll-container {
+  width: 100%;
+  max-width: 680px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  border-radius: 10px;
+  box-shadow: 0 25px 65px rgba(0, 0, 0, 0.65);
+  transform: scale(0.86) translateY(36px);
+  opacity: 0;
+  transition:
+    transform 0.78s var(--ease-physical),
+    opacity 0.55s ease;
+  scrollbar-width: thin;
+  scrollbar-color: #bfa37a var(--cream);
+}
+
+.letter-reader-overlay.is-open .stationery-scroll-container {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+.stationery-paper {
+  position: relative;
+  background: linear-gradient(180deg, #fdf9f0 0%, #f7eedb 52%, #f3e6cc 100%);
+  color: var(--ink-brown);
+  padding: clamp(28px, 5vw, 52px) clamp(22px, 5vw, 48px);
+  border: 1px solid #dfd0b4;
+  user-select: text;
+}
+
+/* Subtle Paper Grain Overlay on Unfolded Letter */
+.stationery-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.25;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(120, 90, 55, 0.16) 1px, transparent 0);
+  background-size: 16px 16px;
+}
+
+/* Subtle Horizontal Paper Fold Creases */
+.stationery-fold-crease {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(155, 122, 82, 0.14) 20%,
+    rgba(255, 255, 255, 0.65) 50%,
+    rgba(155, 122, 82, 0.14) 80%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.crease-top { top: 33%; }
+.crease-bottom { top: 67%; }
+
+.stationery-header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.stationery-tag {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #9c7244;
+  margin-bottom: 6px;
+}
+
+.stationery-heading {
+  font-family: var(--font-hand);
+  font-size: clamp(2rem, 4.5vw, 2.75rem);
+  font-weight: 700;
+  color: var(--deep-brown);
+  line-height: 1.1;
+}
+
+.stationery-divider {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  letter-spacing: 0.3em;
+  color: var(--antique-gold);
+}
+
+/* Letter Typography & Hinglish Opener */
+.letter-body-content p {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.9vw, 1.08rem);
+  line-height: 1.78;
+  color: #2f1f14;
+  margin-bottom: 18px;
+}
+
+.letter-body-content .hinglish-opener {
+  font-family: var(--font-hand);
+  font-size: clamp(1.38rem, 3vw, 1.72rem);
+  font-weight: 700;
+  line-height: 1.38;
+  color: #6b2934;
+  background: rgba(232, 156, 174, 0.14);
+  border-left: 3px solid #c97b8c;
+  padding: 12px 16px;
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 22px;
+}
+
+.letter-signoff {
+  font-family: var(--font-hand) !important;
+  font-size: clamp(1.55rem, 3.2vw, 1.95rem) !important;
+  font-weight: 700;
+  color: var(--deep-brown) !important;
+  text-align: right;
+  margin-top: 24px;
+  margin-bottom: 8px !important;
+}
+
+/* Polaroid Photo Frames Inside Letters */
+.photo-gallery-duo {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin: 24px 0;
+}
+
+.photo-gallery-single {
+  display: flex;
+  justify-content: center;
+  margin: 24px 0;
+}
+
+.polaroid-frame {
+  background: #ffffff;
+  padding: 10px 10px 28px 10px;
+  border-radius: 3px;
+  box-shadow: 0 8px 22px rgba(42, 26, 14, 0.18), 0 1px 3px rgba(0, 0, 0, 0.12);
+  max-width: 320px;
+  width: 100%;
+  transition: transform 0.3s ease;
+}
+
+.polaroid-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 4.3;
+  object-fit: cover;
+  border-radius: 2px;
+  background: #eadbc2;
+}
+
+.polaroid-frame figcaption {
+  margin-top: 10px;
+  text-align: center;
+  font-family: var(--font-hand);
+  font-size: 1.05rem;
+  color: #5c4330;
+}
+
+.tilt-left { transform: rotate(-2deg); }
+.tilt-right { transform: rotate(2deg); }
+.tilt-slight { transform: rotate(-1.2deg); }
+
+/* Stage 5 Main Return Button */
+.stationery-footer {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px dashed rgba(155, 122, 82, 0.4);
+  text-align: center;
+}
+
+.btn-put-back-letter {
+  padding: 13px 30px;
+  font-size: 1.05rem;
+  color: #fff9ee;
+  background: linear-gradient(135deg, #4b3121 0%, #2d1c12 100%);
+  border: 1px solid rgba(212, 163, 89, 0.55);
+  box-shadow: 0 8px 22px rgba(34, 20, 11, 0.35);
+}
+
+.btn-put-back-letter:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #5c3d29 0%, #382317 100%);
+  box-shadow: 0 12px 26px rgba(34, 20, 11, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE DESIGN (TABLETS, IPHONES & ANDROID PHONES)
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .audio-hud {
+    top: 12px;
+    right: 12px;
+  }
+
+  .music-btn {
+    padding: 7px 13px;
+    font-size: 0.85rem;
+  }
+
+  .cupboard-inscription {
+    top: 6.5%;
+    width: 94vw;
+  }
+
+  .tabletop-plane {
+    left: 12%;
+    top: 50%;
+    width: 58%;
+    height: 29%;
+    perspective: 720px;
+  }
+
+  .envelope-wrapper {
+    width: clamp(78px, 23vw, 108px);
+  }
+
+  .env-pos-1 {
+    left: 2%;
+    top: 34%;
+    transform: rotateX(58deg) rotateY(-6deg) rotateZ(-14deg) scale(1);
+  }
+
+  .env-pos-2 {
+    left: 24%;
+    top: 8%;
+    transform: rotateX(61deg) rotateY(-4deg) rotateZ(8deg) scale(0.88);
+  }
+
+  .env-pos-3 {
+    left: 45%;
+    top: 42%;
+    transform: rotateX(56deg) rotateY(-8deg) rotateZ(-6deg) scale(1.03);
+  }
+
+  .env-pos-4 {
+    left: 58%;
+    top: 14%;
+    transform: rotateX(60deg) rotateY(-7deg) rotateZ(16deg) scale(0.9);
+  }
+
+  .envelope-actions {
+    bottom: 9%;
+    width: 92vw;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .btn-primary-open {
+    padding: 12px 22px;
+    font-size: 1rem;
+  }
+
+  .btn-secondary-back {
+    padding: 11px 16px;
+    font-size: 0.92rem;
+  }
+
+  .photo-gallery-duo {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .table-hint {
+    bottom: 2.2%;
+    font-size: 0.82rem;
+    padding: 6px 13px;
+  }
+}

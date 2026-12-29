@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Some Letters</title>
+
+  <!-- Preload critical room & audio assets -->
+  <link rel="preload" href="room.webp" as="image" />
+  <link rel="preload" href="piano.mp3" as="audio" />
+
+  <!-- Google Fonts: Handwritten, Elegant Serif & Clean Body -->
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Continuous Background Piano Audio -->
+  <audio id="bg-music" src="piano.mp3" loop preload="auto"></audio>
+
+  <!-- Top-Right Minimal Audio Controller -->
+  <div class="audio-hud" id="audio-hud">
+    <button type="button" id="music-toggle" class="music-btn" aria-label="Toggle piano music">
+      <span class="music-icon" id="music-icon">♪</span>
+      <span class="music-label" id="music-label">Play Piano</span>
+    </button>
+  </div>
+    <!-- Top-Left Corner Button: Move to Login Page -->
+  <div class="corner-nav-hud">
+    <a href="login.html" class="login-corner-btn" id="login-corner-btn">
+      Move to login page →
+    </a>
+  </div>
+
+  <!-- Luminous Golden & Rose Cursor / Touch Trail Layer -->
+  <canvas id="magic-cursor-canvas" aria-hidden="true"></canvas>
+
+  <!-- Main Full-Screen Room Viewport -->
+  <main class="room-stage" id="room-stage">
+    
+    <!-- Exact Room Photograph Container (Maintains Aspect & Perspective Mapping) -->
+    <div class="room-scene" id="room-scene">
+      <img 
+        src="room.webp" 
+        alt="Familiar cozy room with a patterned table" 
+        class="room-backdrop" 
+        id="room-backdrop"
+        draggable="false"
+      />
+
+      <!-- Subtle Warm Ambient Room Vignette & Lighting Overlay -->
+      <div class="room-atmosphere" aria-hidden="true"></div>
+
+           <!-- Illuminated Handwritten Message Projected on the Cupboard Area -->
+      <header class="cupboard-inscription" aria-label="Letters dedication">
+        <p class="inscription-lead"></p>
+        <div class="inscription-sparkles" aria-hidden="true">
+          <span>✦</span><span>✧</span><span>✦</span>
+        </div>
+      </header>
+
+
+      <!-- Subtle Instruction Hint for First Visit -->
+      <div class="table-hint" id="table-hint">
+        <span>Tap an envelope on the table to pick it up</span>
+      </div>
+
+      <!-- Perspective Tabletop Plane Holding the 4 Physical Envelopes -->
+      <section class="tabletop-plane" id="tabletop-plane" aria-label="Four birthday letters on the table">
+
+        <!-- =========================================================
+             ENVELOPE 1: WHEN YOU ARE SAD
+             ========================================================= -->
+        <article 
+          class="envelope-wrapper env-pos-1" 
+          id="envelope-1" 
+          data-letter="1" 
+          tabindex="0" 
+          role="button" 
+          aria-label="Envelope 1: When you are sad"
+        >
+          <div class="envelope-contact-shadow"></div>
+          <div class="envelope-body">
+            <!-- Paper Grain & Lighting Sheen -->
+            <div class="paper-texture"></div>
+            <div class="paper-highlight"></div>
+
+            <!-- Envelope Inner Pocket (Visible when flap opens) -->
+            <div class="envelope-inner-cavity">
+              <div class="inner-lining"></div>
+            </div>
+
+            <!-- Sliding Letter Preview Inside Envelope -->
+            <div class="envelope-letter-insert">
+              <span class="insert-peek-text">ab ye hasmukh aatma...</span>
+            </div>
+
+            <!-- Side & Bottom Folded Triangular Flaps -->
+            <div class="envelope-fold-left"></div>
+            <div class="envelope-fold-right"></div>
+            <div class="envelope-fold-bottom"></div>
+
+            <!-- Front Handwritten Label -->
+            <div class="envelope-front-label">
+              <span class="env-number">01</span>
+              <h2 class="env-title">When you are sad</h2>
+            </div>
+
+            <!-- Top Hinged Flap -->
+            <div class="envelope-flap">
+              <div class="flap-paper"></div>
+            </div>
+
+            <!-- Realistic Embossed Wax Seal -->
+            <div class="wax-seal" aria-hidden="true">
+              <div class="wax-rim"></div>
+              <span class="wax-monogram">K</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- =========================================================
+             ENVELOPE 2: WHEN YOU CAN'T SLEEP
+             ========================================================= -->
+        <article 
+          class="envelope-wrapper env-pos-2" 
+          id="envelope-2" 
+          data-letter="2" 
+          tabindex="0" 
+          role="button" 
+          aria-label="Envelope 2: When you can't sleep"
+        >
+          <div class="envelope-contact-shadow"></div>
+          <div class="envelope-body">
+            <div class="paper-texture"></div>
+            <div class="paper-highlight"></div>
+
+            <div class="envelope-inner-cavity">
+              <div class="inner-lining"></div>
+            </div>
+
+            <div class="envelope-letter-insert">
+              <span class="insert-peek-text">melatonin khalee yaa...</span>
+            </div>
+
+            <div class="envelope-fold-left"></div>
+            <div class="envelope-fold-right"></div>
+            <div class="envelope-fold-bottom"></div>
+
+            <div class="envelope-front-label">
+              <span class="env-number">02</span>
+              <h2 class="env-title">When you can't sleep</h2>
+            </div>
+
+            <div class="envelope-flap">
+              <div class="flap-paper"></div>
+            </div>
+
+            <div class="wax-seal" aria-hidden="true">
+              <div class="wax-rim"></div>
+              <span class="wax-monogram">♡</span>
+            </div>
+          </div>
+        </article>
+        <!-- =========================================================
+             ENVELOPE 3: WHEN YOU MISS ME
+             ========================================================= -->
+        <article 
+          class="envelope-wrapper env-pos-3" 
+          id="envelope-3" 
+          data-letter="3" 
+          tabindex="0" 
+          role="button" 
+          aria-label="Envelope 3: When you miss me"
+        >
+          <div class="envelope-contact-shadow"></div>
+          <div class="envelope-body">
+            <div class="paper-texture"></div>
+            <div class="paper-highlight"></div>
+
+            <div class="envelope-inner-cavity">
+              <div class="inner-lining"></div>
+            </div>
+
+            <div class="envelope-letter-insert">
+              <span class="insert-peek-text">meri yaaad bhi aati h...</span>
+            </div>
+
+            <div class="envelope-fold-left"></div>
+            <div class="envelope-fold-right"></div>
+            <div class="envelope-fold-bottom"></div>
+
+            <div class="envelope-front-label">
+              <span class="env-number">03</span>
+              <h2 class="env-title">When you miss me</h2>
+            </div>
+
+            <div class="envelope-flap">
+              <div class="flap-paper"></div>
+            </div>
+
+            <div class="wax-seal" aria-hidden="true">
+              <div class="wax-rim"></div>
+              <span class="wax-monogram">✦</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- =========================================================
+             ENVELOPE 4: WHEN YOU NEED A SMILE
+             ========================================================= -->
+        <article 
+          class="envelope-wrapper env-pos-4" 
+          id="envelope-4" 
+          data-letter="4" 
+          tabindex="0" 
+          role="button" 
+          aria-label="Envelope 4: When you need a smile"
+        >
+          <div class="envelope-contact-shadow"></div>
+          <div class="envelope-body">
+            <div class="paper-texture"></div>
+            <div class="paper-highlight"></div>
+
+            <div class="envelope-inner-cavity">
+              <div class="inner-lining"></div>
+            </div>
+
+            <div class="envelope-letter-insert">
+              <span class="insert-peek-text">ab toh hasdeeeeeee 😭...</span>
+            </div>
+
+            <div class="envelope-fold-left"></div>
+            <div class="envelope-fold-right"></div>
+            <div class="envelope-fold-bottom"></div>
+
+            <div class="envelope-front-label">
+              <span class="env-number">04</span>
+              <h2 class="env-title">When you need a smile</h2>
+            </div>
+
+            <div class="envelope-flap">
+              <div class="flap-paper"></div>
+            </div>
+
+            <div class="wax-seal" aria-hidden="true">
+              <div class="wax-rim"></div>
+              <span class="wax-monogram">10</span>
+            </div>
+          </div>
+        </article>
+
+      </section>
+    </div>
+
+    <!-- Subtle Backdrop Dimmer When Envelope Is Lifted -->
+    <div class="focus-backdrop" id="focus-backdrop" aria-hidden="true"></div>
+
+    <!-- Stage 2 Floating Action Controls (Appear After Envelope Lifts) -->
+    <div class="envelope-actions" id="envelope-actions" aria-hidden="true">
+      <button type="button" class="btn-primary-open" id="btn-open-letter">
+        Open letter ✉
+      </button>
+      <button type="button" class="btn-secondary-back" id="btn-put-back-early">
+        Put it back
+      </button>
+    </div>
+
+  </main>
+
+  <!-- =====================================================================
+       STAGE 4: FULL-SCREEN LETTER READING VIEW (UNFOLDED STATIONERY)
+       ===================================================================== -->
+  <section 
+    class="letter-reader-overlay" 
+    id="letter-reader-overlay" 
+    role="dialog" 
+    aria-modal="true" 
+    aria-hidden="true"
+  >
+    <div class="stationery-scroll-container" id="stationery-scroll-container">
+      
+      <!-- Unfolded Cream Stationery Sheet -->
+      <article class="stationery-paper" id="stationery-paper">
+        <div class="stationery-grain" aria-hidden="true"></div>
+        <div class="stationery-fold-crease crease-top" aria-hidden="true"></div>
+        <div class="stationery-fold-crease crease-bottom" aria-hidden="true"></div>
+
+        <!-- Decorative Stationery Header -->
+        <header class="stationery-header">
+          <span class="stationery-tag" id="reader-tag">Letter 01</span>
+          <h2 class="stationery-heading" id="reader-heading">When you are sad</h2>
+          <div class="stationery-divider"><span>✦ ♡ ✦</span></div>
+        </header>
+
+        <!-- LETTER 1 CONTENT: WHEN YOU ARE SAD (2 PHOTOS) -->
+        <div class="letter-body-content" id="letter-content-1" hidden>
+          <p class="hinglish-opener">
+            "ab ye hasmukh aatma sad hogi kyaaaaaaa???? sad ni honaaaaaaaaaaaa - bhagwan ka order h"
+          </p>
+
+          <p>
+            Seriously, look at you—the one person who can turn an entire boring room upside down just by laughing—sitting there with a dull face? That is illegal, Khyati. Completely banned.
+          </p>
+
+          <div class="photo-gallery-duo">
+            <figure class="polaroid-frame tilt-left">
+              <img src="photos/sad-1.jpg" alt="Memory to cheer Khyati up 1" loading="lazy" />
+              <figcaption>aaise rhaa krrr</figcaption>
+            </figure>
+            <figure class="polaroid-frame tilt-right">
+              <img src="photos/sad-2.jpg" alt="Memory to cheer Khyati up 2" loading="lazy" />
+              <figcaption>aaise buri lgti h</figcaption>
+            </figure>
+          </div>
+
+          <p>
+            Okay, jokes aside, I know life genuinely gets heavy sometimes. Some days feel exhausting for no proper reason, things don't go the way you planned, and your mood just crashes. When that happens, you don't have to force a fake smile or pretend everything is fine just because people are used to seeing you cheerful.
+          </p>
+
+          <p>
+            Take a breath. One bad day, one annoying phase, or one low moment does not take away how strong, bright, and genuinely wonderful you are. You are allowed to feel tired, and you don't have to carry everything alone.
+          </p>
+
+          <p>
+            Whenever your brain feels noisy or heavy, remember I'm right here. You can rant for two hours straight, complain about everything, or just sit quietly without saying a single word—zero pressure, zero judgment. Now go wash your face, grab something good to eat, and give me at least a tiny smile right now. Don't make me come over there and annoy you until you laugh.
+          </p>
+
+          <p class="letter-signoff">ALMIGHTY HMT</p>
+        </div>
+        <!-- LETTER 2 CONTENT: WHEN YOU CAN'T SLEEP (1 PHOTO) -->
+        <div class="letter-body-content" id="letter-content-2" hidden>
+          <p class="hinglish-opener">
+            "melatonin khalee yaa lorii gau????"
+          </p>
+
+          <p>
+            Why are your eyes still wide open at this hour?! Put the phone down (right after reading this, obviously) and stop scrolling like you're on night-shift duty.
+          </p>
+
+          <div class="photo-gallery-single">
+            <figure class="polaroid-frame tilt-slight">
+              <img src="photos/sleep.jpg" alt="Late night sleepy memory" loading="lazy" />
+              <figcaption>Go to sleep already 🌙</figcaption>
+            </figure>
+          </div>
+
+          <p>
+            I already know what's happening right now—your brain decided that midnight is the exact right time to replay every conversation, overthink three random scenarios, and run a hundred tabs at once. Listen to me: you are not going to solve your entire life at 2 AM while lying in the dark.
+          </p>
+
+          <p>
+            Whatever is bothering you or keeping your mind spinning can wait till morning. Tomorrow is a fresh day, and everything looks ten times easier after actual sleep.
+          </p>
+
+          <p>
+            If you don't close your eyes in the next ten minutes, I'm going to send you a voice note of me singing a lullaby—and trust me, my singing is classified as a biological weapon, so your ears will beg for sleep out of pure self-defense. Take a deep breath, relax your shoulders, and drift off peacefully. Good night, Khyati.
+          </p>
+
+          <p class="letter-signoff">-CHOTTTA BHAI</p>
+        </div>
+
+        <!-- LETTER 3 CONTENT: WHEN YOU MISS ME (1 PHOTO) -->
+        <div class="letter-body-content" id="letter-content-3" hidden>
+          <p class="hinglish-opener">
+            "meri yaaad bhi aati h kya tujhe???? ye sunke toh meri aakho me aasu aagyeeeeeee"
+          </p>
+
+          <p>
+            Hold on, let me frame this moment and put it in a museum—Khyati actually opened the "When you miss me" envelope?! Who are you and what have you done with the girl who acts too cool to admit she misses me?
+          </p>
+
+          <div class="photo-gallery-single">
+            <figure class="polaroid-frame tilt-right">
+              <img src="photos/miss.jpg" alt="Favorite memory together" loading="lazy" />
+              <figcaption>Unbeatable duo, sahi me rona aagyaaa(ai generated bilkul nhi h)♡</figcaption>
+            </figure>
+          </div>
+
+          <p>
+            Honestly though, it's crazy how randomly little everyday things remind me of you. Someone says a stupid phrase, a random song plays, or something mildly funny happens, and my first instinct is still to tell you about it or roast you over it.
+          </p>
+
+          <p>
+            From our completely pointless arguments over nothing, to inside jokes nobody else would ever understand, to those random conversations that somehow turn into laughing till our stomachs hurt—those little moments are easily my favourite memories. Even when we're busy or not talking every second, having you in my life is something I'm genuinely grateful for every single day.
+          </p>
+
+          <p>
+            Whenever you miss me, just remember I'm literally one call or text away—and chances are I was probably thinking about annoying you anyway. Sending you the biggest, warmest hug right now.
+          </p>
+
+          <p class="letter-signoff">-TERA *** BEST FRIEND</p>
+        </div>
+
+        <!-- LETTER 4 CONTENT: WHEN YOU NEED A SMILE (1 PHOTO) -->
+        <div class="letter-body-content" id="letter-content-4" hidden>
+          <p class="hinglish-opener">
+            "ab toh hasdeeeeeee 😭 humesha hasaaa krrrrrrrrrrrrrrrrrrr"
+          </p>
+
+          <p>
+            There it is! Even reading that line, I bet the corner of your mouth just moved a little—don't try to hide it, I know you too well.
+          </p>
+
+          <div class="photo-gallery-single">
+            <figure class="polaroid-frame tilt-left">
+              <img src="photos/smile.jpg" alt="Khyati smiling brightly" loading="lazy" />
+              <figcaption>(dekh itni pyaari lgti h smile teri)Keep this exact energy forever ✨</figcaption>
+            </figure>
+          </div>
+
+          <p>
+            Seriously, never lose that silly, unfiltered, chaotic energy of yours. The way you crack yourself up, make dramatic expressions over tiny things, and bring warmth wherever you go is honestly your superpower. Life is way too short to walk around with a serious face all the time.
+          </p>
+
+          <p>
+            And even if you ever forget how to smile, don't worry—you are permanently stuck with a brother whose full-time job is to roast you, irritate you, and make sure you're happy no matter what.
+          </p>
+
+          <p>
+            On your birthday and every single day after it, I wish you a lifetime full of genuine laughter, zero stress, good food, and reasons to grin like an idiot. Now smile properly—your teeth deserve some fresh air!
+          </p>
+
+          <p class="letter-signoff">and finally,,- tera bhai, hmt</p>
+        </div>
+
+        <!-- Stage 5 Primary Return Action -->
+        <footer class="stationery-footer">
+          <button type="button" class="btn-put-back-letter" id="btn-put-back-letter">
+            Put back letter
+          </button>
+        </footer>
+
+      </article>
+    </div>
+  </section>
+
+  <!-- Main Interaction & Magic Script -->
+  <script src="script.js"></script>
+</body>
+</html>
